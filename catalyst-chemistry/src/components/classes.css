@@ -1,0 +1,535 @@
+.classes-section {
+    padding: 100px 30px;
+    background: transparent;
+    scroll-margin-top: 90px;
+    overflow: hidden;
+}
+
+.classes-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* SECTION HEADING */
+
+.classes-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.classes-heading>p {
+    color: #16834A;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.classes-heading h2 {
+    color: #123D2A;
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 15px;
+}
+
+.classes-heading span {
+    color: #52705D;
+    font-size: 16px;
+}
+
+/* MAIN ADMISSION CARD */
+
+.classes-admission-card {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: stretch;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #D3EBDD;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(18, 61, 42, 0.09);
+}
+
+.classes-content {
+    padding: 55px 50px;
+}
+
+/* ADMISSION STATUS */
+
+.admission-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #D8F3DC;
+    color: #16834A;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #16A34A;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.13);
+    animation: status-pulse 1.8s infinite;
+}
+
+@keyframes status-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.13);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(22, 163, 74, 0.04);
+    }
+}
+
+/* COURSE DETAILS */
+
+.classes-batch {
+    color: #52705D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.classes-content h3 {
+    color: #123D2A;
+    font-size: clamp(35px, 4vw, 50px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.classes-content h3 span {
+    color: #16834A;
+}
+
+.classes-content h4 {
+    color: #123D2A;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* INFORMATION CARDS */
+
+.classes-coming-soon {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 23px 25px;
+    background: linear-gradient(135deg, #F0FAF2, #FFFFFF);
+    border: 1px solid #D3EBDD;
+    border-radius: 20px;
+    margin-bottom: 17px;
+    transition: transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.classes-coming-soon:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18, 61, 42, 0.08);
+    border-color: #A8DDB5;
+}
+
+.coming-soon-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #D8F3DC;
+    color: #16834A;
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.classes-coming-soon h5 {
+    color: #123D2A;
+    font-size: 17px;
+    font-weight: 650;
+    margin: 5px 0 8px;
+}
+
+.classes-coming-soon p {
+    color: #607567;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* MAP BUTTON */
+
+.venue-map-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 11px 18px;
+    background: linear-gradient(135deg, #16834A, #20A65B);
+    border: 1px solid transparent;
+    border-radius: 30px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 5px 13px rgba(22, 131, 74, 0.16);
+    transition: all 0.3s ease;
+}
+
+.venue-map-link:hover {
+    background: #72897f;
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(18, 61, 42, 0.2);
+}
+
+.map-arrow {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.venue-map-link:hover .map-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* ENROL BUTTON */
+
+.classes-enroll-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    border: none;
+    background: linear-gradient(135deg, #16834A, #16A34A);
+    color: white;
+    padding: 15px 27px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.2);
+    transition: all 0.3s ease;
+}
+
+.classes-enroll-button:hover {
+    background: #123D2A;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(18, 61, 42, 0.2);
+}
+
+.classes-enroll-button span {
+    font-size: 20px;
+}
+
+.classes-note {
+    color: #91A597;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+/* CHEMISTRY ILLUSTRATION - PRESERVED */
+
+.classes-visual {
+    position: relative;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg,
+            #F2FFF4,
+            #E7F8EA,
+            #F7FFF8);
+    overflow: hidden;
+}
+
+/* DECORATIVE CIRCLES */
+
+.visual-circle {
+    position: absolute;
+    border: 1.5px solid rgba(22, 131, 74, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.circle-one {
+    width: 380px;
+    height: 380px;
+    transform: rotate(25deg);
+}
+
+.circle-two {
+    width: 290px;
+    height: 290px;
+    transform: rotate(-25deg);
+}
+
+/* FLASK */
+
+.chemistry-flask {
+    position: relative;
+    width: 190px;
+    height: 270px;
+    z-index: 2;
+    filter: drop-shadow(0 12px 15px rgba(18, 61, 42, 0.15));
+}
+
+.flask-neck {
+    position: absolute;
+    width: 65px;
+    height: 100px;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid #FFFFFF;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.flask-neck::before {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 12px;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FFFFFF;
+    border-radius: 8px;
+}
+
+.flask-body {
+    position: absolute;
+    width: 185px;
+    height: 190px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid #FFFFFF;
+    border-radius: 30px 30px 85px 85px;
+    background: rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+}
+
+.flask-liquid {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65%;
+    background: linear-gradient(145deg,
+            #65B985,
+            #16834A);
+    border-radius: 20px 20px 80px 80px;
+}
+
+.flask-liquid::before {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 35px;
+    top: -16px;
+    left: -25%;
+    background: rgba(216, 243, 220, 0.8);
+    border-radius: 50%;
+}
+
+/* BUBBLES */
+
+.flask-bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    animation: flask-bubble 3s ease-in-out infinite;
+}
+
+.bubble-one {
+    width: 12px;
+    height: 12px;
+    left: 45px;
+    bottom: 45px;
+}
+
+.bubble-two {
+    width: 8px;
+    height: 8px;
+    left: 105px;
+    bottom: 75px;
+    animation-delay: 1s;
+}
+
+.bubble-three {
+    width: 10px;
+    height: 10px;
+    left: 75px;
+    bottom: 25px;
+    animation-delay: 1.5s;
+}
+
+@keyframes flask-bubble {
+
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translateY(-20px);
+        opacity: 1;
+    }
+}
+
+/* FLOATING FORMULAS */
+
+.floating-formula {
+    position: absolute;
+    color: #16834A;
+    font-size: 20px;
+    font-weight: 700;
+    opacity: 0.7;
+    animation: formula-float 4s ease-in-out infinite;
+}
+
+.formula-one {
+    top: 22%;
+    left: 13%;
+}
+
+.formula-two {
+    top: 35%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.formula-three {
+    bottom: 20%;
+    left: 17%;
+    animation-delay: 2s;
+}
+
+@keyframes formula-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ILLUSTRATION CAPTION */
+
+.visual-caption {
+    position: absolute;
+    bottom: 35px;
+    display: flex;
+    gap: 18px;
+    color: #123D2A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+    .classes-admission-card {
+        grid-template-columns: 1fr;
+    }
+
+    .classes-visual {
+        min-height: 420px;
+    }
+
+    .classes-content {
+        padding: 40px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .classes-section {
+        padding: 70px 18px;
+    }
+
+    .classes-content {
+        padding: 30px 22px;
+    }
+
+    .classes-content h3 {
+        font-size: 36px;
+    }
+
+    .classes-content h4 {
+        font-size: 18px;
+    }
+
+    .classes-visual {
+        min-height: 360px;
+    }
+
+    .chemistry-flask {
+        transform: scale(0.85);
+    }
+
+    .circle-one {
+        width: 300px;
+        height: 300px;
+    }
+
+    .circle-two {
+        width: 230px;
+        height: 230px;
+    }
+
+    .visual-caption {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .classes-coming-soon {
+        padding: 20px;
+    }
+
+    .classes-coming-soon h5 {
+        font-size: 15px;
+    }
+
+    .venue-map-link {
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .status-dot,
+    .flask-bubble,
+    .floating-formula {
+        animation: none;
+    }
+
+    .classes-enroll-button,
+    .classes-coming-soon,
+    .venue-map-link {
+        transition: none;
+    }
+}

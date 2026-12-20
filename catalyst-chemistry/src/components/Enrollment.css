@@ -1,0 +1,207 @@
+.enrollment-section {
+    min-height: 100vh;
+    padding: 70px 25px;
+    background: linear-gradient(135deg, #F5FFF6, #E7F6EA, #FFFFFF);
+}
+
+.enrollment-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.enrollment-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.enrollment-heading>p:first-child {
+    color: #16A34A;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.enrollment-heading h1 {
+    color: #123D2A;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.enrollment-heading>span {
+    color: #16834A;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.enrollment-description {
+    color: #718176;
+    margin-top: 16px;
+    line-height: 1.7;
+}
+
+.enrollment-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #D8F0DE;
+    border-radius: 24px;
+    padding: 38px;
+    box-shadow: 0 12px 35px rgba(18, 61, 42, 0.08);
+}
+
+.enrollment-card h2 {
+    color: #123D2A;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.enrollment-form-description {
+    color: #849389;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.enrollment-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.enrollment-field label {
+    color: #244B35;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.enrollment-field input {
+    width: 100%;
+    padding: 15px 17px;
+    border: 1px solid #DCEBE0;
+    border-radius: 12px;
+    background: #F8FFF9;
+    color: #123D2A;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.enrollment-field input:focus {
+    border-color: #65B985;
+    box-shadow: 0 0 0 3px rgba(101, 185, 133, 0.15);
+}
+
+.enrollment-submit {
+    width: 100%;
+    padding: 16px 22px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 30px;
+    background: #16834A;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.enrollment-submit span {
+    margin-left: 10px;
+}
+
+.enrollment-submit:hover {
+    background: #123D2A;
+    transform: translateY(-2px);
+}
+
+/* Success message */
+
+.enrollment-success {
+    text-align: center;
+    padding: 65px 35px;
+    background: white;
+    border: 1px solid #D8F0DE;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(18, 61, 42, 0.08);
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: #E5F7E9;
+    color: #16A34A;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.success-label {
+    color: #16A34A;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.enrollment-success h1 {
+    color: #123D2A;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.enrollment-success h3 {
+    color: #244B35;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.enrollment-success>p:not(.success-label) {
+    color: #718176;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.success-footer {
+    margin-top: 20px;
+}
+
+.enrollment-back-button {
+    margin-top: 30px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #16834A;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.enrollment-back-button:hover {
+    background: #123D2A;
+}
+
+@media (max-width: 600px) {
+    .enrollment-section {
+        padding: 50px 18px;
+    }
+
+    .enrollment-heading h1 {
+        font-size: 28px;
+    }
+
+    .enrollment-card {
+        padding: 25px 20px;
+    }
+
+    .enrollment-success {
+        padding: 45px 22px;
+    }
+
+    .enrollment-success h1 {
+        font-size: 31px;
+    }
+}

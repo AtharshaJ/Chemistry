@@ -1,0 +1,284 @@
+.teaching-section {
+    position: relative;
+    padding: 100px 30px;
+    background: transparent;
+    scroll-margin-top: 90px;
+    overflow: hidden;
+}
+
+.teaching-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Section heading */
+
+.teaching-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.teaching-heading>p {
+    color: #16834A;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.teaching-heading h2 {
+    color: #123D2A;
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 15px;
+}
+
+.teaching-heading span {
+    color: #52705D;
+    font-size: 16px;
+}
+
+/* Teaching cards */
+
+.teaching-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.teaching-card {
+    position: relative;
+    height: 100%;
+    min-height: 290px;
+    overflow: hidden;
+    padding: 25px;
+
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #D3EBDD;
+    border-radius: 22px;
+
+    box-shadow: 0 7px 22px rgba(18, 61, 42, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.teaching-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 13px 28px rgba(18, 61, 42, 0.12);
+}
+
+/* Card top */
+
+.teaching-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-height: 100px;
+    margin-bottom: 15px;
+}
+
+.teaching-number {
+    color: #91BCA0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Animated atom model */
+
+.teaching-atom {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Electron orbit paths */
+
+.teaching-orbit {
+    position: absolute;
+    width: 76px;
+    height: 30px;
+
+    border: 1.8px solid rgba(22, 131, 74, 0.7);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Different orbital angles and speeds */
+
+.orbit-one {
+    transform: rotate(0deg);
+    animation: orbit-rotate-one 4s linear infinite;
+}
+
+.orbit-two {
+    transform: rotate(60deg);
+    animation: orbit-rotate-two 5s linear infinite;
+}
+
+.orbit-three {
+    transform: rotate(-60deg);
+    animation: orbit-rotate-three 6s linear infinite;
+}
+
+/* Revolving electrons */
+
+.teaching-electron {
+    position: absolute;
+    top: -4px;
+
+    width: 9px;
+    height: 9px;
+
+    background: #16A34A;
+    border: 1.5px solid #FFFFFF;
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba(22, 163, 74, 0.45);
+}
+
+/* Nucleus */
+
+.teaching-nucleus {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+
+    background: radial-gradient(circle at 35% 30%,
+            #A8DDB5,
+            #16834A 75%);
+
+    border: 2px solid #123D2A;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px rgba(22, 163, 74, 0.35);
+    z-index: 2;
+}
+
+/* Orbit animations */
+
+@keyframes orbit-rotate-one {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orbit-rotate-two {
+    from {
+        transform: rotate(60deg);
+    }
+
+    to {
+        transform: rotate(420deg);
+    }
+}
+
+@keyframes orbit-rotate-three {
+    from {
+        transform: rotate(-60deg);
+    }
+
+    to {
+        transform: rotate(300deg);
+    }
+}
+
+/* Card text */
+
+.teaching-subtitle {
+    color: #16834A;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.teaching-card h3 {
+    color: #123D2A;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.teaching-description {
+    color: #607567;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Subtle card decoration */
+
+.teaching-card-decoration {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -55px;
+    bottom: -60px;
+
+    border: 10px solid rgba(168, 221, 181, 0.13);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+/* Closing statement */
+
+.teaching-closing {
+    text-align: center;
+    color: #16834A;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 55px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .teaching-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .teaching-section {
+        padding: 70px 18px;
+    }
+
+    .teaching-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .teaching-card {
+        min-height: 270px;
+    }
+
+    .teaching-closing {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+}
+
+/* Accessibility: reduce motion when requested */
+
+@media (prefers-reduced-motion: reduce) {
+    .teaching-orbit {
+        animation: none;
+    }
+
+    .teaching-card {
+        transition: none;
+    }
+}

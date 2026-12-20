@@ -1,0 +1,177 @@
+.contact-section {
+    padding: 100px 30px;
+    scroll-margin-top: 90px;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.contact-heading>p {
+    color: #16A34A;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.contact-heading h2 {
+    color: #123D2A;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.contact-heading span {
+    color: #64776A;
+    font-size: 16px;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.teacher-contact-card,
+.ask-away-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #D8F0DE;
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(18, 61, 42, 0.07);
+}
+
+.teacher-contact-card h3,
+.ask-away-card h3 {
+    color: #123D2A;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.teacher-contact-card>p,
+.ask-away-card>p {
+    color: #718176;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #E5F1E8;
+}
+
+.contact-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #E5F7E9;
+    color: #16A34A;
+    font-size: 21px;
+}
+
+.contact-detail span {
+    display: block;
+    color: #849389;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.contact-detail a {
+    color: #123D2A;
+    text-decoration: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.contact-detail a:hover {
+    color: #16A34A;
+}
+
+.ask-away-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ask-away-card input,
+.ask-away-card textarea {
+    width: 100%;
+    padding: 15px 17px;
+    border: 1px solid #DCEBE0;
+    border-radius: 12px;
+    background: #F8FFF9;
+    color: #123D2A;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ask-away-card input:focus,
+.ask-away-card textarea:focus {
+    border-color: #65B985;
+    box-shadow: 0 0 0 3px rgba(101, 185, 133, 0.15);
+}
+
+.ask-away-card textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.ask-away-card button {
+    align-self: flex-start;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 30px;
+    background: #16834A;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.ask-away-card button:hover {
+    background: #123D2A;
+    transform: translateY(-2px);
+}
+
+.ask-away-card button span {
+    margin-left: 10px;
+}
+
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 75px 20px;
+    }
+
+    .contact-heading h2 {
+        font-size: 30px;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-contact-card,
+    .ask-away-card {
+        padding: 25px;
+    }
+}
