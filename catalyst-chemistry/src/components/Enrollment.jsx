@@ -4,11 +4,73 @@ import "./Enrollment.css";
 
 function Enrollment() {
     const [submitted, setSubmitted] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
-    const handleSubmit = (e) => {
+    const [formData, setFormData] = useState({
+        studentName: "",
+        schoolName: "",
+        phone: "",
+        email: ""
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+
+        setFormData((previous) => ({
+            ...previous,
+            [name]: value
+        }));
+    };
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        setSubmitted(true);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        setLoading(true);
+        setError("");
+
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/enrollments",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        ...formData,
+                        className: "2029 A/L Chemistry Batch"
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Enrollment submission failed."
+                );
+            }
+
+            setSubmitted(true);
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        } catch (error) {
+            console.error("Enrollment error:", error);
+
+            setError(
+                error.message === "Failed to fetch"
+                    ? "Cannot connect to the server. Please try again later."
+                    : error.message
+            );
+
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -21,6 +83,7 @@ function Enrollment() {
                             <p>TAKE THE FIRST STEP</p>
                             <h1>Join Catalyst Chemistry Centre</h1>
                             <span>2028 A/L Chemistry Batch</span>
+
                             <p className="enrollment-description">
                                 Begin your Chemistry journey with dedicated
                                 guidance and purposeful learning.
@@ -30,6 +93,7 @@ function Enrollment() {
                         <div className="enrollment-card">
                             <form onSubmit={handleSubmit}>
                                 <h2>Student Information</h2>
+
                                 <p className="enrollment-form-description">
                                     Please fill in the details below.
                                 </p>
@@ -38,6 +102,9 @@ function Enrollment() {
                                     <label>Student's Full Name</label>
                                     <input
                                         type="text"
+                                        name="studentName"
+                                        value={formData.studentName}
+                                        onChange={handleChange}
                                         placeholder="Enter student's full name"
                                         required
                                     />
@@ -47,26 +114,24 @@ function Enrollment() {
                                     <label>School Name</label>
                                     <input
                                         type="text"
+                                        name="schoolName"
+                                        value={formData.schoolName}
+                                        onChange={handleChange}
                                         placeholder="Enter school name"
                                         required
                                     />
                                 </div>
 
-                                <div className="enrollment-field">
-                                    <label>Student's Contact Number</label>
-                                    <input
-                                        type="tel"
-                                        placeholder="e.g. 0771234567"
-                                        pattern="[0-9+ ]{9,15}"
-                                        required
-                                    />
-                                </div>
+
 
                                 <div className="enrollment-field">
-                                    <label>Parent / Guardian Contact Number</label>
+                                    <label>Contact Number</label>
                                     <input
                                         type="tel"
-                                        placeholder="Enter parent / guardian number"
+                                        name="phone"
+                                        value={formData.phone}
+                                        onChange={handleChange}
+                                        placeholder="e.g. 0771234567"
                                         pattern="[0-9+ ]{9,15}"
                                         required
                                     />
@@ -76,17 +141,30 @@ function Enrollment() {
                                     <label>Email Address</label>
                                     <input
                                         type="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
                                         placeholder="Enter email address"
                                         required
                                     />
                                 </div>
 
+                                {error && (
+                                    <p className="enrollment-error">
+                                        {error}
+                                    </p>
+                                )}
+
                                 <button
                                     type="submit"
                                     className="enrollment-submit"
+                                    disabled={loading}
                                 >
-                                    Submit Enrolment
-                                    <span>→</span>
+                                    {loading
+                                        ? "Submitting..."
+                                        : "Submit Enrolment"}
+
+                                    {!loading && <span>→</span>}
                                 </button>
                             </form>
                         </div>
@@ -94,13 +172,19 @@ function Enrollment() {
                 ) : (
                     <div className="enrollment-success">
                         <div className="success-icon">✓</div>
-                        <p className="success-label">FORM SUBMITTED</p>
+
+                        <p className="success-label">
+                            APPLICATION RECEIVED
+                        </p>
+
                         <h1>Thank You!</h1>
-                        <h3>Your enrolment details have been received.</h3>
+
+                        <h3>Your enrolment application has been submitted.</h3>
 
                         <p>
-                            Once your enrolment is confirmed, you will receive
-                            a confirmation message via WhatsApp.
+                            Your application is now awaiting approval.
+                            You will receive an email once your enrolment
+                            decision has been made.
                         </p>
 
                         <p className="success-footer">
@@ -109,7 +193,15 @@ function Enrollment() {
                         </p>
 
                         <button
-                            onClick={() => setSubmitted(false)}
+                            onClick={() => {
+                                setSubmitted(false);
+                                setFormData({
+                                    studentName: "",
+                                    schoolName: "",
+                                    phone: "",
+                                    email: ""
+                                });
+                            }}
                             className="enrollment-back-button"
                         >
                             Back to Form

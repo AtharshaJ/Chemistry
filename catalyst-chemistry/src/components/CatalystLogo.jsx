@@ -116,27 +116,29 @@ function CatalystLogo() {
                         d="M61 23 L63 28 L68 30 L63 32 L61 37 L59 32 L54 30 L59 28 Z"
                         fill="#65B985"
                     />
+
+                    {/* Rising green fume */}
+                    <g className="flask-fume">
+                        <path
+                            d="M34 12 C22 2 45 -2 35 -13"
+                            fill="none"
+                            stroke="#65B985"
+                            strokeWidth="5"
+                            strokeLinecap="round"
+                        />
+                        <path
+                            d="M45 12 C57 1 38 -5 49 -17"
+                            fill="none"
+                            stroke="#A8DDB5"
+                            strokeWidth="4"
+                            strokeLinecap="round"
+                        />
+                        <circle cx="28" cy="-5" r="3" fill="#65B985" />
+                        <circle cx="54" cy="-10" r="2.5" fill="#A8DDB5" />
+                    </g>
                 </svg>
 
                 {/* Rising green fume */}
-                <g className="flask-fume" >
-                    <path
-                        d="M34 12 C22 2 45 -2 35 -13"
-                        fill="none"
-                        stroke="#65B985"
-                        strokeWidth="5"
-                        strokeLinecap="round"
-                    />
-                    <path
-                        d="M45 12 C57 1 38 -5 49 -17"
-                        fill="none"
-                        stroke="#A8DDB5"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                    />
-                    <circle cx="28" cy="-5" r="3" fill="#65B985" />
-                    <circle cx="54" cy="-10" r="2.5" fill="#A8DDB5" />
-                </g>
 
                 {/* Sulfur */}
                 <div className="element-tile catalyst-reveal reveal-4">
