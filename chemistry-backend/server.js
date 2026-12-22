@@ -7,7 +7,10 @@ const cors = require("cors");
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: process.env.FRONTEND_URL || "*"
+}));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -31,9 +34,8 @@ app.get("/test-firebase", async (req, res) => {
             success: true,
             message: "Firebase Firestore connected successfully!"
         });
-
     } catch (error) {
-        console.error(error);
+        console.error("Firebase connection error:", error);
 
         res.status(500).json({
             success: false,
@@ -46,9 +48,14 @@ app.get("/test-firebase", async (req, res) => {
 app.use("/api/enrollments", enrollmentRoutes);
 app.use("/api/questions", questionRoutes);
 
-// Start server
-const PORT = process.env.PORT || 5000;
+// Export app for Vercel
+module.exports = app;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+// Start server only during local development
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
+
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+}
