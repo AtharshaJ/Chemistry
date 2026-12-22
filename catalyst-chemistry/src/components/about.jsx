@@ -3,26 +3,31 @@ import "./about.css";
 import Reveal from "./Reveal";
 
 const teacher = {
-    name: "Mr. Aravind Kumar",
-    role: "Chemistry Educator",
+    name: "Mrs. Pratheebha Jeyakanthan",
+    role: "Teacher",
     introduction:
         "With a passion for Chemistry and student development, I believe in making complex concepts easier to understand through clear explanations, structured learning and dedicated guidance.",
     qualifications: [
         "B.Sc. in Chemistry",
-        "M.Sc. in Chemistry",
-        "Advanced Certificate in Education",
+
     ],
-    currentWorkplace: "Catalyst Chemistry Centre",
+    currentWorkplace: "J/Methodist Girls' High School",
     previousWorkplaces: [
+
         {
-            name: "Greenfield College",
+            name: "P/Fathima Balika Maha Vidyalaya",
             position: "Chemistry Teacher",
-            period: "2021 – 2024",
+            period: "2005 – 2011",
         },
         {
-            name: "Royal Science Institute",
-            position: "Visiting Chemistry Lecturer",
-            period: "2018 – 2021",
+            name: "J/Vadamaradchy Central Ladies College",
+            position: "Chemistry Teacher",
+            period: "2011 – 2016",
+        },
+        {
+            name: "J/Hartley College",
+            position: "Chemistry Teacher",
+            period: "2016 – 2025",
         },
     ],
 };
@@ -72,7 +77,7 @@ function About() {
                             </p>
 
                             <div className="teacher-tag">
-                                2028 A/L CHEMISTRY
+                                2029 A/L CHEMISTRY
                             </div>
                         </div>
                     </Reveal>
@@ -82,45 +87,90 @@ function About() {
                 <div className="teacher-info-grid">
 
                     <Reveal delay={0.1}>
-                        <div className="teacher-info-card">
-                            <div className="info-card-icon">✦</div>
-                            <h3>Qualifications</h3>
+                        <div className="teacher-info-card combined-info-card">
 
-                            <ul>
-                                {teacher.qualifications.map((item, index) => (
-                                    <li key={index}>{item}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    </Reveal>
+                            <div className="combined-info-section">
+                                <h3>Qualifications</h3>
 
-                    <Reveal delay={0.2}>
-                        <div className="teacher-info-card">
-                            <div className="info-card-icon">⌂</div>
-                            <h3>Current Workplace</h3>
+                                <ul className="chemistry-info-list">
+                                    {teacher.qualifications.map((item, index) => (
+                                        <li key={index}>
+                                            <span className={`test-tube tube-${index % 3}`}>
+                                                <span className="test-tube-liquid"></span>
+                                            </span>
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
 
-                            <p>{teacher.currentWorkplace}</p>
-                            <span>Currently teaching Chemistry</span>
+                            <div className="combined-info-section">
+                                <h3>Teaching Experience</h3>
+
+                                <ul className="chemistry-info-list">
+                                    <li>
+                                        <span className="test-tube tube-1">
+                                            <span className="test-tube-liquid"></span>
+                                        </span>
+                                        <span>{teacher.currentWorkplace}</span>
+                                    </li>
+                                </ul>
+
+                                <p className="workplace-description">
+                                    Currently teaching Chemistry
+                                </p>
+                            </div>
+
                         </div>
                     </Reveal>
 
                     <Reveal delay={0.3}>
                         <div className="teacher-info-card previous-work-card">
-                            <div className="info-card-icon">↗</div>
-                            <h3>Previous Workplaces</h3>
 
-                            <div className="workplace-list">
+                            <h3>Teaching Journey</h3>
+                            <p className="timeline-subtitle">
+                                Previous Workplaces
+                            </p>
+
+                            <div className="career-timeline">
                                 {teacher.previousWorkplaces.map((work, index) => (
-                                    <div className="workplace-item" key={index}>
-                                        <div className="workplace-dot"></div>
-                                        <div>
-                                            <h4>{work.name}</h4>
-                                            <p>{work.position}</p>
-                                            <span>{work.period}</span>
+                                    <div className="timeline-item" key={index}>
+
+                                        <div className="timeline-marker">
+                                            <span className="timeline-liquid"></span>
                                         </div>
+
+                                        <div className="timeline-content">
+                                            <span className="timeline-period">
+                                                {work.period}
+                                            </span>
+
+                                            <h4>{work.name}</h4>
+
+                                            <p>{work.position}</p>
+                                        </div>
+
                                     </div>
                                 ))}
                             </div>
+
+                        </div>
+                    </Reveal>
+
+                    <Reveal delay={0.4}>
+                        <div className="teacher-info-card">
+                            <div className="info-card-icon">✎</div>
+
+                            <h3>Paper Marking Experience</h3>
+
+                            <div className="experience-highlight">
+                                <h2>10+</h2>
+                                <p>Years of Experience</p>
+                            </div>
+
+                            <span>
+                                Experienced in Chemistry examination paper marking.
+                            </span>
                         </div>
                     </Reveal>
 

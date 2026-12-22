@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "./Enrollment.css";
 
-function Enrollment() {
+function Enrollment({ onBack }) {
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -76,6 +76,13 @@ function Enrollment() {
     return (
         <section className="enrollment-section">
             <div className="enrollment-container">
+                <button
+                    type="button"
+                    className="enrollment-website-back"
+                    onClick={onBack}
+                >
+                    ← Back to Website
+                </button>
 
                 {!submitted ? (
                     <>

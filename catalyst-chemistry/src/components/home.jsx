@@ -38,7 +38,7 @@ function Home() {
                     </p>
 
                     <div className="home-admission">
-                        ADMISSIONS OPEN — 2028 A/L CHEMISTRY
+                        ADMISSIONS OPEN — 2029 A/L CHEMISTRY
                     </div>
 
                     <div className="home-buttons">

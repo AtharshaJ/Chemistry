@@ -123,11 +123,10 @@
 /* Information cards */
 
 .teacher-info-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 1fr;
-    gap: 22px;
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
 }
 
 .teacher-info-card {
@@ -144,7 +143,9 @@
 }
 
 .previous-work-card {
-    grid-column: 1 / -1;
+    width: 100%;
+    min-height: auto;
+    margin-top: 0;
 }
 
 .teacher-info-card:hover {
@@ -291,5 +292,314 @@
 @media (prefers-reduced-motion: reduce) {
     .teacher-info-card {
         transition: none;
+    }
+}
+
+.experience-highlight {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.experience-highlight h2 {
+    font-size: 42px;
+    color: #0A1D37;
+    margin-bottom: 5px;
+}
+
+.experience-highlight p {
+    font-weight: 600;
+    color: #A8DDB5;
+}
+
+
+/* Combined Qualifications and Experience Card */
+
+.combined-info-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    min-height: auto;
+    padding: 35px;
+}
+
+.combined-info-section {
+    min-width: 0;
+}
+
+.combined-info-section+.combined-info-section {
+    border-left: 1px solid #D3EBDD;
+    padding-left: 35px;
+}
+
+.combined-info-section h3 {
+    color: #123D2A;
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.chemistry-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.chemistry-info-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #E7F3EA;
+    color: #607567;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.chemistry-info-list li:last-child {
+    border-bottom: none;
+}
+
+/* Test tube bullet */
+
+.test-tube {
+    position: relative;
+    flex-shrink: 0;
+    width: 13px;
+    height: 27px;
+    border: 2px solid #52705D;
+    border-top: 0;
+    border-radius: 2px 2px 7px 7px;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.test-tube::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -3px;
+    width: 15px;
+    height: 3px;
+    background: #52705D;
+    border-radius: 3px;
+    z-index: 2;
+}
+
+.test-tube-liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    border-radius: 2px 2px 5px 5px;
+    animation: liquid-change 4s ease-in-out infinite alternate;
+}
+
+.tube-0 .test-tube-liquid {
+    background: #16A34A;
+}
+
+.tube-1 .test-tube-liquid {
+    background: #55B9C4;
+    animation-delay: 1s;
+}
+
+.tube-2 .test-tube-liquid {
+    background: #B69AD9;
+    animation-delay: 2s;
+}
+
+@keyframes liquid-change {
+    0% {
+        height: 35%;
+        filter: brightness(0.95);
+    }
+
+    100% {
+        height: 75%;
+        filter: brightness(1.2);
+    }
+}
+
+.workplace-description {
+    color: #718477;
+    font-size: 13px;
+    margin: 15px 0 0 27px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .combined-info-card {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .combined-info-section+.combined-info-section {
+        border-left: none;
+        border-top: 1px solid #D3EBDD;
+        padding-left: 0;
+        padding-top: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .test-tube-liquid {
+        animation: none;
+    }
+}
+
+
+/* Previous Workplaces - Horizontal Timeline */
+
+.previous-work-card {
+    margin-top: 25px;
+    min-height: auto;
+}
+
+.previous-work-card>h3 {
+    margin-bottom: 5px;
+}
+
+.timeline-subtitle {
+    color: #718477;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.career-timeline {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    padding: 15px 0 10px;
+}
+
+/* Connecting line */
+
+.career-timeline::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 10px;
+    right: 10px;
+    height: 3px;
+    background: linear-gradient(90deg,
+            #A8DDB5,
+            #16A34A,
+            #55B9C4);
+    border-radius: 5px;
+}
+
+.timeline-item {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    padding: 0 15px;
+}
+
+/* Timeline marker */
+
+.timeline-marker {
+    position: relative;
+    z-index: 1;
+    width: 17px;
+    height: 17px;
+    border: 3px solid #16834A;
+    background: #F5FFF6;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.timeline-liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    background: #16A34A;
+    animation: timeline-liquid 3s ease-in-out infinite alternate;
+}
+
+.timeline-item:nth-child(2) .timeline-liquid {
+    background: #55B9C4;
+    animation-delay: 0.7s;
+}
+
+.timeline-item:nth-child(3) .timeline-liquid {
+    background: #B69AD9;
+    animation-delay: 1.2s;
+}
+
+@keyframes timeline-liquid {
+    from {
+        height: 30%;
+    }
+
+    to {
+        height: 85%;
+    }
+}
+
+/* Timeline details */
+
+.timeline-period {
+    display: inline-block;
+    color: #16834A;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.timeline-content h4 {
+    color: #123D2A;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.timeline-content p {
+    color: #718477;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Mobile timeline */
+
+@media (max-width: 600px) {
+    .career-timeline {
+        flex-direction: column;
+        gap: 25px;
+        padding: 5px 0;
+    }
+
+    .career-timeline::before {
+        top: 8px;
+        bottom: 8px;
+        left: 7px;
+        right: auto;
+        width: 3px;
+        height: auto;
+    }
+
+    .timeline-item {
+        display: flex;
+        gap: 18px;
+        padding: 0;
+    }
+
+    .timeline-marker {
+        flex-shrink: 0;
+        margin-bottom: 0;
+    }
+
+    .timeline-content {
+        padding-bottom: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-liquid {
+        animation: none;
     }
 }

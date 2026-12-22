@@ -205,3 +205,26 @@
         font-size: 31px;
     }
 }
+
+
+.enrollment-website-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #A8DDB5;
+    border: 1px solid #A8DDB5;
+    color: #0A1D37;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 25px;
+}
+
+.enrollment-website-back:hover {
+    background: #8BCB9B;
+    border-color: #8BCB9B;
+    color: #0A1D37;
+}

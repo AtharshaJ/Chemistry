@@ -180,3 +180,15 @@
         opacity: 1;
     }
 }
+
+.enroll-button {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.enroll-button:focus,
+.enroll-button:active {
+    outline: none;
+    box-shadow: none;
+}

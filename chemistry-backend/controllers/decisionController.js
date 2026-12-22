@@ -541,9 +541,7 @@ const confirmDecision = async (req, res) => {
 
                         <p>Congratulations! Your enrollment application has been accepted. We are delighted to welcome you to Catalyst Chemistry Centre.</p>
 
-                        <div style="background:#E9F6ED;padding:15px;border-radius:8px;margin:25px 0;">
-                            <strong style="color:#16834A;">ENROLLMENT STATUS: ACCEPTED</strong>
-                        </div>
+                        
 
                         <h3>Your Class Details</h3>
 
@@ -577,10 +575,7 @@ const confirmDecision = async (req, res) => {
 
                         <p>Thank you for your interest in joining Catalyst Chemistry Centre and for submitting your enrollment application.</p>
 
-                        <div style="background:#FDECEC;padding:15px;border-radius:8px;margin:25px 0;">
-                            <strong style="color:#B42318;">ENROLLMENT STATUS: NOT ACCEPTED</strong>
-                        </div>
-
+                       
                         <p>We regret to inform you that your enrollment application has not been accepted at this time.</p>
 
                         <p>Thank you for considering Catalyst Chemistry Centre. We appreciate your interest and wish you all the best in your academic journey.</p>

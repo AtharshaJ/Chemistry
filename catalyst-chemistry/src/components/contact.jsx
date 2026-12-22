@@ -1,8 +1,74 @@
 
+import { useState } from "react";
 import "./Contact.css";
 import Reveal from "./Reveal";
 
 function Contact() {
+    const [formData, setFormData] = useState({
+        studentName: "",
+        studentEmail: "",
+        question: ""
+    });
+
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState("");
+    const [error, setError] = useState("");
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        setLoading(true);
+        setMessage("");
+        setError("");
+
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/questions",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to send your question."
+                );
+            }
+
+            setMessage(
+                "Your question has been sent successfully! We will reply to your email."
+            );
+
+            setFormData({
+                studentName: "",
+                studentEmail: "",
+                question: ""
+            });
+
+        } catch (err) {
+            setError(
+                err.message || "Something went wrong. Please try again."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <section className="contact-section" id="contact">
             <div className="contact-container">
@@ -29,7 +95,7 @@ function Contact() {
                                 <div>
                                     <span>PHONE NUMBER</span>
                                     <a href="tel:+94771234567">
-                                        +94 77 123 4567
+                                        +94 77 365 1725
                                     </a>
                                 </div>
                             </div>
@@ -39,7 +105,8 @@ function Contact() {
                                 <div>
                                     <span>EMAIL ADDRESS</span>
                                     <a href="mailto:teacher@example.com">
-                                        teacher@example.com
+                                        pratheebha.chemistry@gmail.com
+
                                     </a>
                                 </div>
                             </div>
@@ -54,27 +121,45 @@ function Contact() {
                                 questions. We'd love to hear from you!
                             </p>
 
-                            <form onSubmit={(e) => e.preventDefault()}>
+                            <form onSubmit={handleSubmit}>
                                 <input
                                     type="text"
+                                    name="studentName"
                                     placeholder="Your name"
+                                    value={formData.studentName}
+                                    onChange={handleChange}
                                     required
                                 />
 
                                 <input
                                     type="email"
+                                    name="studentEmail"
                                     placeholder="Your email address"
+                                    value={formData.studentEmail}
+                                    onChange={handleChange}
                                     required
                                 />
 
                                 <textarea
+                                    name="question"
                                     placeholder="Type your question here..."
                                     rows="5"
+                                    value={formData.question}
+                                    onChange={handleChange}
                                     required
                                 />
 
-                                <button type="submit">
-                                    Send Message <span>→</span>
+                                {message && (
+                                    <p className="form-success">{message}</p>
+                                )}
+
+                                {error && (
+                                    <p className="form-error">{error}</p>
+                                )}
+
+                                <button type="submit" disabled={loading}>
+                                    {loading ? "Sending..." : "Send Message"}
+                                    {!loading && <span> →</span>}
                                 </button>
                             </form>
                         </div>

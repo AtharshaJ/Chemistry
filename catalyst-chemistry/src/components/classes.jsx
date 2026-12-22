@@ -32,7 +32,7 @@ function Classes({ onEnroll }) {
                             </p>
 
                             <h3>
-                                2028 A/L
+                                2029 A/L
                                 <span> CHEMISTRY</span>
                             </h3>
 
@@ -76,10 +76,15 @@ function Classes({ onEnroll }) {
 
                                 <div>
                                     <span>FIRST CLASS</span>
-                                    <h5>Stay Tuned!</h5>
+                                    <h5>Class Commencement</h5>
+
                                     <p>
-                                        Details about the first class will be announced soon.
+                                        <strong>6th January 2027</strong>
+                                        <br />
+                                        6:00 PM
                                     </p>
+
+                                    <p>We look forward to welcoming our students!</p>
                                 </div>
                             </div>
 

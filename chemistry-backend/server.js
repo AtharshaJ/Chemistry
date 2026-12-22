@@ -11,8 +11,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// Import enrollment routes
+// Import routes
 const enrollmentRoutes = require("./routes/enrollmentRoutes");
+const questionRoutes = require("./routes/questionRoutes");
 
 // Home route
 app.get("/", (req, res) => {
@@ -41,8 +42,9 @@ app.get("/test-firebase", async (req, res) => {
     }
 });
 
-// Enrollment API
+// API routes
 app.use("/api/enrollments", enrollmentRoutes);
+app.use("/api/questions", questionRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;

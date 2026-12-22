@@ -3,7 +3,7 @@ import { useState } from "react";
 import "./header.css";
 import CatalystLogo from "./CatalystLogo";
 
-function Header() {
+function Header({ onEnroll }) {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const closeMenu = () => setMenuOpen(false);
@@ -12,7 +12,17 @@ function Header() {
         <header className="site-header">
             <div className="header-container">
 
-                <a href="#home" className="header-logo" onClick={closeMenu}>
+                <a
+                    href="#home"
+                    className="header-logo"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        closeMenu();
+                        document.getElementById("home")?.scrollIntoView({
+                            behavior: "smooth"
+                        });
+                    }}
+                >
                     <CatalystLogo />
                 </a>
 
@@ -28,19 +38,48 @@ function Header() {
                 </button>
 
                 <nav className={menuOpen ? "nav-menu active" : "nav-menu"}>
-                    <a href="#home" onClick={closeMenu}>Home</a>
-                    <a href="#about" onClick={closeMenu}>About</a>
-                    <a href="#teaching" onClick={closeMenu}>Teaching Approach</a>
-                    <a href="#classes" onClick={closeMenu}>Classes</a>
-                    <a href="#contact" onClick={closeMenu}>Contact</a>
 
-                    <a
-                        href="#contact"
+                    <a href="#home" onClick={(e) => {
+                        e.preventDefault();
+                        closeMenu();
+                        document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
+                    }}>Home</a>
+
+                    <a href="#about" onClick={(e) => {
+                        e.preventDefault();
+                        closeMenu();
+                        document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+                    }}>About</a>
+
+                    <a href="#teaching" onClick={(e) => {
+                        e.preventDefault();
+                        closeMenu();
+                        document.getElementById("teaching")?.scrollIntoView({ behavior: "smooth" });
+                    }}>Teaching Approach</a>
+
+                    <a href="#classes" onClick={(e) => {
+                        e.preventDefault();
+                        closeMenu();
+                        document.getElementById("classes")?.scrollIntoView({ behavior: "smooth" });
+                    }}>Classes</a>
+
+                    <a href="#contact" onClick={(e) => {
+                        e.preventDefault();
+                        closeMenu();
+                        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                    }}>Contact</a>
+
+                    <button
+                        type="button"
                         className="enroll-button"
-                        onClick={closeMenu}
+                        onClick={() => {
+                            closeMenu();
+                            onEnroll();
+                        }}
                     >
                         Enroll Now
-                    </a>
+                    </button>
+
                 </nav>
 
             </div>
