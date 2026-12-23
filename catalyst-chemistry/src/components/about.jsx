@@ -15,7 +15,7 @@ const teacher = {
     previousWorkplaces: [
 
         {
-            name: "P/Fathima Balika Maha Vidyalaya and P/President's Science Collge",
+            name: "P/Fathima Balika Maha Vidyalaya and P/President's Science College",
             position: "Chemistry Teacher",
             period: "2005 – 2011",
         },
