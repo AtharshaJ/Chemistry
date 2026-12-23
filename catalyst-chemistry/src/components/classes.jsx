@@ -37,34 +37,10 @@ function Classes({ onEnroll }) {
                             </h3>
 
                             <h4>
-                                Your Chemistry Journey
-                                <br />
-                                Starts Here!
+                                Ready to join us?
+                                <br />Fill in the enrolment form or contact us directly to reserve your seat!
                             </h4>
 
-                            <div className="classes-coming-soon">
-                                <div className="coming-soon-icon">📍</div>
-
-                                <div>
-                                    <h5>TechZone Tutorial Centre</h5>
-
-                                    <p className="venue-description">
-                                        Your place to learn, explore and master Chemistry.
-                                    </p>
-
-                                    <a
-                                        href="https://www.google.com/maps/search/?api=1&query=TechZone+Tutorial+Centre"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="venue-map-link"
-                                    >
-                                        <span>View Location</span>
-                                        <span className="map-arrow">↗</span>
-                                    </a>
-
-
-                                </div>
-                            </div>
 
 
 
