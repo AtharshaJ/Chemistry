@@ -301,15 +301,46 @@
 }
 
 @media (max-width: 768px) {
-    .back-to-top {
-        width: 55px;
-        height: 65px;
-        right: 18px;
-        bottom: 20px;
+    .footer-container {
+        width: 100%;
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+        padding: 40px 20px;
+        box-sizing: border-box;
     }
 
-    .bottle-icon {
-        width: 36px;
-        height: 46px;
+    .footer-brand,
+    .footer-links,
+    .footer-enrollment {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .footer-brand {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-brand p,
+    .footer-enrollment p {
+        width: 100%;
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .footer-links {
+        align-items: center;
+    }
+
+    .footer-enrollment {
+        text-align: center;
+    }
+
+    .footer-bottom {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px 12px;
     }
 }
