@@ -8,7 +8,7 @@ const teacher = {
     introduction:
         "With a passion for Chemistry and student development, I believe in making complex concepts easier to understand through clear explanations, structured learning and dedicated guidance.",
     qualifications: [
-        "B.Sc. in Chemistry",
+        "B.Sc. , PGDE",
 
     ],
     currentWorkplace: "J/Methodist Girls' High School",

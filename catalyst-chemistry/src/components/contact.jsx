@@ -2,6 +2,7 @@
 import { useState } from "react";
 import "./contact.css";
 import Reveal from "./Reveal";
+import AtomLoader from "./AtomLoader";
 
 function Contact() {
     const [formData, setFormData] = useState({
@@ -156,10 +157,15 @@ function Contact() {
                                 {error && (
                                     <p className="form-error">{error}</p>
                                 )}
-
                                 <button type="submit" disabled={loading}>
-                                    {loading ? "Sending..." : "Send Message"}
-                                    {!loading && <span> →</span>}
+                                    {loading ? (
+                                        <AtomLoader text="Sending your question..." />
+                                    ) : (
+                                        <>
+                                            Send Message
+                                            <span> →</span>
+                                        </>
+                                    )}
                                 </button>
                             </form>
                         </div>
