@@ -60,9 +60,11 @@ function Footer({ onEnroll }) {
 
                     <button
                         className="footer-enroll-button"
+                        type="button"
                         onClick={onEnroll}
                     >
-                        Enroll Now →
+                        Enrol Now
+                        <span>→</span>
                     </button>
                 </div>
 

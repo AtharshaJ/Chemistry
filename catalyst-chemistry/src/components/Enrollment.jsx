@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./Enrollment.css";
+import AtomLoader from "./AtomLoader";
 
 function Enrollment({ onBack }) {
     const [submitted, setSubmitted] = useState(false);
@@ -89,11 +90,11 @@ function Enrollment({ onBack }) {
                         <div className="enrollment-heading">
                             <p>TAKE THE FIRST STEP</p>
                             <h1>Join Catalyst Chemistry Centre</h1>
-                            <span>2028 A/L Chemistry Batch</span>
+                            <span>2029 A/L Chemistry Batch</span>
 
                             <p className="enrollment-description">
-                                Begin your Chemistry journey with dedicated
-                                guidance and purposeful learning.
+                                Fill in the form below to register your interest,
+                                or contact us directly to reserve your seat.
                             </p>
                         </div>
 
@@ -102,7 +103,8 @@ function Enrollment({ onBack }) {
                                 <h2>Student Information</h2>
 
                                 <p className="enrollment-form-description">
-                                    Please fill in the details below.
+                                    Begin your Chemistry journey with dedicated
+                                    guidance and purposeful learning.
                                 </p>
 
                                 <div className="enrollment-field">
@@ -167,11 +169,14 @@ function Enrollment({ onBack }) {
                                     className="enrollment-submit"
                                     disabled={loading}
                                 >
-                                    {loading
-                                        ? "Submitting..."
-                                        : "Submit Enrolment"}
-
-                                    {!loading && <span>→</span>}
+                                    {loading ? (
+                                        <AtomLoader text="Submitting your enrolment..." />
+                                    ) : (
+                                        <>
+                                            Submit Enrolment
+                                            <span>→</span>
+                                        </>
+                                    )}
                                 </button>
                             </form>
                         </div>

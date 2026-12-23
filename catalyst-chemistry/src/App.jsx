@@ -71,7 +71,7 @@ function App() {
                 />
 
                 <Contact />
-                <Footer />
+                <Footer onEnroll={() => setShowEnrollment(true)} />
               </main>
             </div>
           </motion.div>

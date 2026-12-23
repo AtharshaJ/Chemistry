@@ -1,0 +1,96 @@
+.atom-loader {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #16834A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.atom-visual {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.atom-nucleus {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    top: 11.5px;
+    left: 11.5px;
+    border-radius: 50%;
+    background: #16834A;
+    box-shadow: 0 0 6px rgba(22, 163, 74, 0.35);
+}
+
+.atom-orbit {
+    position: absolute;
+    width: 30px;
+    height: 12px;
+    top: 9px;
+    left: 0;
+    border: 1.3px solid #8FCFA0;
+    border-radius: 50%;
+}
+
+.orbit-one {
+    animation: orbit-one 1.2s linear infinite;
+}
+
+.orbit-two {
+    animation: orbit-two 1.2s linear infinite;
+}
+
+.orbit-three {
+    animation: orbit-three 1.2s linear infinite;
+}
+
+.atom-electron {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    top: -2px;
+    left: 12px;
+    border-radius: 50%;
+    background: #16A34A;
+}
+
+@keyframes orbit-one {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orbit-two {
+    from {
+        transform: rotate(60deg);
+    }
+
+    to {
+        transform: rotate(420deg);
+    }
+}
+
+@keyframes orbit-three {
+    from {
+        transform: rotate(120deg);
+    }
+
+    to {
+        transform: rotate(480deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atom-orbit {
+        animation: none;
+    }
+}

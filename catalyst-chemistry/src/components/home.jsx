@@ -42,7 +42,7 @@ function Home() {
                     </div>
 
                     <div className="home-buttons">
-                        <a href="#teaching" className="home-primary-btn">
+                        <a href="#classes" className="home-primary-btn">
                             Explore Our Classes
                         </a>
 

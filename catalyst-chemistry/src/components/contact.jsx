@@ -94,7 +94,7 @@ function Contact() {
                                 <div className="contact-icon">☎</div>
                                 <div>
                                     <span>PHONE NUMBER</span>
-                                    <a href="tel:+94771234567">
+                                    <a href="tel:+94773651725">
                                         +94 77 365 1725
                                     </a>
                                 </div>
@@ -104,7 +104,7 @@ function Contact() {
                                 <div className="contact-icon">✉</div>
                                 <div>
                                     <span>EMAIL ADDRESS</span>
-                                    <a href="mailto:teacher@example.com">
+                                    <a href="mailto:pratheebha.chemistry@gmail.com">
                                         pratheebha.chemistry@gmail.com
 
                                     </a>

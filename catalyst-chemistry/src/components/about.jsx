@@ -53,7 +53,7 @@ function About() {
                     <Reveal direction="left">
                         <div className="teacher-photo-wrapper">
                             <img
-                                src="/teacher.png"
+                                src="/teacher.jpeg"
                                 alt="Chemistry teacher"
                                 className="teacher-photo"
                             />

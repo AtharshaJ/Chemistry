@@ -58,7 +58,7 @@ function Classes({ onEnroll }) {
                                         rel="noopener noreferrer"
                                         className="venue-map-link"
                                     >
-                                        <span>View Location on Map</span>
+                                        <span>View Location</span>
                                         <span className="map-arrow">↗</span>
                                     </a>
 
