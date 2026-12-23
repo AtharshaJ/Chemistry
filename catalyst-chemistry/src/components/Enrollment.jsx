@@ -31,7 +31,7 @@ function Enrollment({ onBack }) {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/enrollments",
+                `${import.meta.env.VITE_API_URL}/api/enrollments`,
                 {
                     method: "POST",
                     headers: {

@@ -32,7 +32,7 @@ function Contact() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/questions",
+                `${import.meta.env.VITE_API_URL}/api/questions`,
                 {
                     method: "POST",
                     headers: {
